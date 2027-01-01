@@ -6,11 +6,22 @@
 #define SPACE_DIM 10
 #define ALPHABET_SIZE 26
 
+void generate_random_walk(char space[][SPACE_DIM]);
+void print_array(char space[][SPACE_DIM]);
+
 int main(void) {
     srand((unsigned) time(NULL));
 
-    char alphabet[ALPHABET_SIZE];
     char spaceMatrix[SPACE_DIM][SPACE_DIM];
+
+    generate_random_walk(spaceMatrix);
+    print_array(spaceMatrix);
+
+    return 0;
+}
+
+void generate_random_walk(char space[][SPACE_DIM]) {
+    char alphabet[ALPHABET_SIZE];
 
     for (char letter = 'A'; letter <= 'Z'; letter++) {
         alphabet[letter - 'A'] = letter;
@@ -18,13 +29,13 @@ int main(void) {
 
     for (int i = 0; i < SPACE_DIM; i++) {
         for (int j = 0; j < SPACE_DIM; j++) {
-            spaceMatrix[i][j] = '.';
+            space[i][j] = '.';
         }
     }
 
     int ax = rand() % SPACE_DIM;
     int ay = rand() % SPACE_DIM;
-    spaceMatrix[ax][ay] = alphabet[0];
+    space[ax][ay] = alphabet[0];
 
     /*
     0 -> up
@@ -46,7 +57,7 @@ int main(void) {
 
         if (dir == 0) {
             up = true;
-            if (spaceMatrix[ax][ay + 1] == '.' && (ay + 1) != SPACE_DIM) {
+            if (space[ax][ay + 1] == '.' && (ay + 1) != SPACE_DIM) {
                 ay++;
             } else {
                 i--;
@@ -54,7 +65,7 @@ int main(void) {
             }
         } else if (dir == 1) {
             down = true;
-            if (spaceMatrix[ax][ay - 1] == '.' && (ay - 1) >= 0) {
+            if (space[ax][ay - 1] == '.' && (ay - 1) >= 0) {
                 ay--;
             } else {
                 i--;
@@ -62,7 +73,7 @@ int main(void) {
             }
         } else if (dir == 2) {
             right = true;
-            if (spaceMatrix[ax + 1][ay] == '.' && (ax + 1) != SPACE_DIM) {
+            if (space[ax + 1][ay] == '.' && (ax + 1) != SPACE_DIM) {
                 ax++;
             } else {
                 i--;
@@ -70,7 +81,7 @@ int main(void) {
             }
         } else if (dir == 3) {
             left = true;
-            if (spaceMatrix[ax - 1][ay] == '.' && (ax - 1) >= 0) {
+            if (space[ax - 1][ay] == '.' && (ax - 1) >= 0) {
                 ax--;
             } else {
                 i--;
@@ -83,15 +94,15 @@ int main(void) {
         right = false;
         left = false;
 
-        spaceMatrix[ax][ay] = alphabet[i];
+        space[ax][ay] = alphabet[i];
     }
+}
 
+void print_array(char space[][SPACE_DIM]) {
     for (int i = 0; i < SPACE_DIM; i++) {
         for (int j = 0; j < SPACE_DIM; j++) {
-            putchar(spaceMatrix[i][j]);
+            putchar(space[i][j]);
         }
         printf("\n");
     }
-
-    return 0;
 }
